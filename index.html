@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1b2147">
+<title>Cena Navideña · Barrio Circuito</title>
+<meta name="description" content="Te invitamos a la Cena Navideña del Barrio Circuito. Viernes 18 de diciembre, 7:00 p. m., Edificio Tlatelolco.">
+<!-- Vista previa al compartir (WhatsApp, Facebook, etc.) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="Cena Navideña · Barrio Circuito">
+<meta property="og:description" content="Viernes 18 de diciembre · 7:00 p. m. · Edificio Tlatelolco. ¡Toca para abrir la invitación!">
+<meta property="og:url" content="https://tolitorres.github.io/cena-navidena-2026/">
+<meta property="og:image" content="https://tolitorres.github.io/cena-navidena-2026/assets/preview.jpg">
+<meta property="og:image:secure_url" content="https://tolitorres.github.io/cena-navidena-2026/assets/preview.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Portada de la invitación: Cena Navideña, Barrio Circuito, con la estrella de Belén y el nacimiento">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icono.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+/* Cena Navideña · Barrio Circuito — libro digital (celular primero) */
+:root{
+  --red:#c8102e; --red-d:#9b0c24; --navy:#1b2147; --night:#262b5a; --violet:#4a3b72;
+  --gold:#d4a24c; --gold-l:#f1d08a; --cream:#fbf5ea; --paper-2:#f3e7d1; --ink:#2a2440;
+  --vh:100vh;
+  --pw:min(92vw,460px);
+  --ph:min(calc(var(--vh) - 150px), calc(var(--pw) * 1.68), 820px);
+  --turn:.9s;
+}
+@supports (height:100svh){ :root{ --vh:100svh } }
+@media (min-width:860px){
+  :root{ --pw:min(43vw,470px,calc((var(--vh) - 150px) / 1.42)); --ph:calc(var(--pw) * 1.42); }
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;min-height:var(--vh);color:var(--ink);font-family:'Cormorant Garamond',Georgia,serif;
+  background:radial-gradient(ellipse at 50% 0%,#3a3a78 0%,#262b5a 40%,#151937 100%) fixed;-webkit-tap-highlight-color:transparent}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- Cielo ---------- */
+.sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+  background:radial-gradient(ellipse at 80% 110%,rgba(200,16,46,.35),transparent 55%),radial-gradient(ellipse at 10% 100%,rgba(74,59,114,.55),transparent 60%)}
+.stars i{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:#fff8e1;box-shadow:0 0 6px #ffe7a3;
+  animation:blink var(--t) ease-in-out var(--d) infinite}
+@keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
+.shooting{position:absolute;top:12%;left:-10%;width:120px;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,transparent,#fff6d6);transform:rotate(18deg);opacity:0;animation:shoot 9s ease-in 3s infinite}
+@keyframes shoot{0%{transform:translate(0,0) rotate(18deg);opacity:0}2%{opacity:1}9%{transform:translate(70vw,23vw) rotate(18deg);opacity:0}100%{opacity:0}}
+
+/* ---------- Decoración ---------- */
+.decor{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.garland-top{position:absolute;top:0;left:0;width:100%;height:46px}
+.garland-top circle{animation:bulb 1.6s ease-in-out infinite}
+.hang{position:absolute;top:0;left:var(--x);width:calc(46px * var(--s,1));transform-origin:50% 0;animation:swing 4.5s ease-in-out var(--d,0s) infinite}
+.hang::before{content:'';display:block;margin:0 auto;width:1.5px;height:var(--len);background:linear-gradient(#b27d2c,#f1d08a)}
+.hang svg{display:block;width:100%;aspect-ratio:60/72;margin-top:-2px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))}
+@keyframes swing{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.twinkle{position:absolute;width:30px;height:30px;filter:drop-shadow(0 0 8px rgba(241,208,138,.8));animation:twinkle 2.6s ease-in-out var(--d,0s) infinite}
+.twinkle.sm{width:20px;height:20px}
+@keyframes twinkle{0%,100%{opacity:.55;transform:scale(.8) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(18deg)}}
+@keyframes bulb{50%{opacity:.4}}
+@media (max-width:859px){ .twinkle{display:none} .hang{--s:.62 !important} .hang::before{height:calc(var(--len) * .45)} .hang:nth-child(3),.hang:nth-child(6){display:none} }
+
+/* ---------- Escenario ---------- */
+.stage{position:relative;z-index:2;min-height:var(--vh);display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:max(18px,env(safe-area-inset-top)) 0 max(14px,env(safe-area-inset-bottom));gap:14px}
+.hint{margin:0;font-family:'Cinzel',Georgia,serif;font-size:13px;letter-spacing:.08em;color:#f1d08a;text-align:center;
+  text-shadow:0 1px 6px rgba(0,0,0,.5);animation:pulse 2.2s ease-in-out infinite;min-height:1.3em}
+@keyframes pulse{50%{opacity:.5}}
+
+/* ---------- Libro (3D) ---------- */
+.book{position:relative;width:var(--pw);height:var(--ph);perspective:2400px;outline:none;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.book[data-mode=spread]{width:calc(var(--pw) * 2)}
+.book-inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform var(--turn) cubic-bezier(.45,.05,.2,1)}
+.book[data-mode=spread].closed .book-inner{transform:translateX(calc(var(--pw) * -.5))}
+.leaf{position:absolute;top:0;left:0;width:var(--pw);height:100%;transform-style:preserve-3d;transform-origin:left center;
+  transition:transform var(--turn) cubic-bezier(.45,.05,.2,1),opacity .25s}
+.book[data-mode=spread] .leaf{left:var(--pw)}
+.leaf.turned{transform:rotateY(-180deg)}
+.book[data-mode=single] .leaf.turned{opacity:0;transition:transform var(--turn) cubic-bezier(.45,.05,.2,1),opacity .3s calc(var(--turn) * .6)}
+.face{position:absolute;inset:0;container-type:size;-webkit-backface-visibility:hidden;backface-visibility:hidden;transform:translateZ(.5px);
+  border-radius:4px 14px 14px 4px;overflow:hidden;box-shadow:0 22px 44px -14px rgba(0,0,0,.6),0 2px 8px rgba(0,0,0,.25)}
+.face.back{transform:rotateY(180deg) translateZ(.5px);border-radius:14px 4px 4px 14px}
+.face.front{transition:visibility 0s calc(var(--turn) * .5)}
+.face.back{visibility:hidden;transition:visibility 0s calc(var(--turn) * .5)}
+.leaf.turned .face.front{visibility:hidden}
+.leaf.turned .face.back{visibility:visible}
+.face::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(60,30,10,.2),rgba(60,30,10,0) 7%)}
+.face.back::after{background:linear-gradient(270deg,rgba(60,30,10,.24),rgba(60,30,10,0) 8%)}
+.face.blank{background:linear-gradient(90deg,var(--paper-2),var(--cream))}
+.book.no-anim .book-inner,.book.no-anim .leaf,.book.no-anim .face{transition:none!important}
+.book:not([data-mode]){height:auto;display:grid;gap:16px}
+.book:not([data-mode]) .page{position:relative;height:var(--ph)}
+
+/* ---------- Página base (papel) ---------- */
+.page{position:absolute;inset:0;container-type:size;display:flex;flex-direction:column;padding:8cqw 8cqw 9cqw;overflow:hidden auto;scrollbar-width:none;
+  background:radial-gradient(circle at 50% 0%,rgba(241,208,138,.25),transparent 45%),radial-gradient(circle at 100% 100%,rgba(200,16,46,.07),transparent 40%),
+  linear-gradient(160deg,#fffaf0,var(--cream) 50%,var(--paper-2))}
+.page::-webkit-scrollbar{display:none}
+.page::before{content:'';position:absolute;inset:3.2cqw;border:1px solid rgba(178,125,44,.5);border-radius:6px;pointer-events:none;
+  box-shadow:inset 0 0 0 3px rgba(255,250,240,.9),inset 0 0 0 4px rgba(178,125,44,.25)}
+.page-body{position:relative;flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+.page-body.center{align-items:center;text-align:center}
+.folio{position:absolute;bottom:4.2cqw;left:50%;transform:translateX(-50%);font-family:'Cinzel',Georgia,serif;font-size:3.2cqw;color:#a8823f;letter-spacing:.2em}
+h2{font-family:'Cinzel',Georgia,serif;font-weight:600;color:var(--red);font-size:8.6cqw;letter-spacing:.04em;line-height:1.05;margin:1cqh 0 3cqh;text-align:center}
+.ornament{margin:0;color:var(--gold);letter-spacing:.6em;font-size:4cqw;animation:twinkle 3s ease-in-out infinite}
+
+/* ---------- Portada (tapa azul noche) ---------- */
+.cover,.backcover{color:#fbf1dc;
+  background:radial-gradient(ellipse at 50% 18%,rgba(255,231,163,.28),transparent 45%),
+    radial-gradient(ellipse at 50% 110%,rgba(200,16,46,.55),transparent 55%),
+    linear-gradient(170deg,#2f3470 0%,#1f2450 55%,#171a3c 100%)}
+.cover::before,.backcover::before{inset:2.6cqw;border:2px solid #c9923a;box-shadow:inset 0 0 0 4px rgba(23,26,60,.9),inset 0 0 0 5px rgba(241,208,138,.45)}
+.lights{position:absolute;left:3%;top:1.2cqw;width:94%;height:9cqw;z-index:2}
+.lights circle{filter:drop-shadow(0 0 5px #ffd77a);animation:bulb 1.6s ease-in-out infinite}
+.lights circle:nth-child(2n){animation-delay:-.8s}.lights circle:nth-child(3n){animation-delay:-.4s}
+.cover-stars svg{position:absolute;width:5cqw;height:5cqw;color:#fff2c8;animation:twinkle 2.4s ease-in-out var(--d,0s) infinite}
+.cover-stars svg.xs{width:3cqw;height:3cqw}
+.cover-body{position:relative;isolation:isolate;flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:space-between;padding-top:4cqw}
+.bethlehem{width:34cqw;height:34cqw;margin-bottom:-6cqw;animation:shine 3s ease-in-out infinite alternate}
+@keyframes shine{from{transform:scale(.92) rotate(-4deg);opacity:.85}to{transform:scale(1.05) rotate(4deg);opacity:1}}
+.kicker{margin:0;font-family:'Cinzel',Georgia,serif;font-size:3.6cqw;letter-spacing:.35em;color:var(--gold-l)}
+.cover h1{margin:1cqh 0 0;font-weight:400;line-height:.92;display:flex;flex-direction:column;align-items:center}
+.cover h1 span{font-family:'Cinzel',Georgia,serif;font-weight:700;font-size:min(17cqw,10cqh);letter-spacing:.08em;
+  background:linear-gradient(180deg,#fff3cf,#e3b55a 60%,#b27d2c);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
+.cover h1 em{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600;font-size:min(14cqw,8.4cqh);color:#fff6e3;margin-top:.5cqh}
+.ribbon{position:relative;margin-top:2.2cqh;padding:2.2cqw 9cqw;background:linear-gradient(180deg,#d61a38,var(--red) 60%,var(--red-d));
+  box-shadow:0 6px 14px rgba(0,0,0,.35)}
+.ribbon::before,.ribbon::after{content:'';position:absolute;top:1.6cqw;width:6cqw;height:100%;background:var(--red-d);z-index:-1}
+.ribbon::before{left:-4cqw;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,35% 50%)}
+.ribbon::after{right:-4cqw;clip-path:polygon(0 0,100% 0,65% 50%,100% 100%,0 100%)}
+.ribbon span{font-family:'Cinzel',Georgia,serif;font-weight:600;font-size:5cqw;letter-spacing:.14em;color:#fff4dc;white-space:nowrap}
+.nativity{width:88%;flex:1 1 auto;min-height:0;max-height:36cqh;color:#e3b55a;margin-top:2cqh;filter:drop-shadow(0 0 10px rgba(241,208,138,.35))}
+.tap-chip{margin-top:1.5cqh;font-family:'Cinzel',Georgia,serif;font-size:3.3cqw;letter-spacing:.08em;color:#2a1d10;
+  background:linear-gradient(90deg,#f6dc9c,#e3b55a);padding:1.6cqw 4.4cqw;border-radius:99px;box-shadow:0 4px 14px rgba(0,0,0,.35);animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(4px)}}
+
+.kicker{margin-top:1.5cqh}
+.arch-wrap{position:relative;flex:1 1 auto;min-height:0;width:100%;display:flex;justify-content:center;margin:6.5cqh 0 2.4cqh}
+.arch{position:relative;height:100%;aspect-ratio:.86;max-width:80%;border-radius:999px 999px 10px 10px;overflow:hidden;
+  box-shadow:0 0 0 2px #f1d08a,0 0 0 6px #1f2450,0 0 0 7.5px rgba(227,181,90,.75),0 14px 30px rgba(0,0,0,.45)}
+.arch img{display:block;width:100%;height:100%;object-fit:cover;object-position:58% 62%;animation:kenburns 14s ease-in-out infinite alternate}
+@keyframes kenburns{from{transform:scale(1.02)}to{transform:scale(1.09) translate(-1%,-1%)}}
+.arch::after{content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,231,163,.18),transparent 30%,transparent 70%,rgba(23,26,60,.55)),
+  radial-gradient(ellipse at 50% 0%,rgba(255,240,200,.35),transparent 50%)}
+.bethlehem.on-arch{position:absolute;top:0;left:50%;width:24cqw;height:24cqw;margin:0;transform:translate(-50%,-52%);animation:shine2 3s ease-in-out infinite alternate}
+@keyframes shine2{from{transform:translate(-50%,-52%) scale(.9) rotate(-4deg)}to{transform:translate(-50%,-52%) scale(1.06) rotate(4deg)}}
+.cover h1{margin-top:0}
+.cover h1 span{font-size:min(15cqw,8.4cqh)}
+.cover h1 em{font-size:min(12cqw,6.8cqh)}
+.cover .ribbon{margin-top:1.8cqh}
+
+/* ---------- Mensaje ---------- */
+.mini-star{width:10cqw;height:10cqw;animation:twinkle 2.8s ease-in-out infinite}
+.eyebrow{margin:1.5cqh 0 2.5cqh;font-family:'Cinzel',Georgia,serif;font-weight:600;font-size:4.4cqw;letter-spacing:.22em;color:var(--red)}
+.quote{margin:0;padding:6cqw 6cqw 5cqw;position:relative;border-radius:12px;background:rgba(255,255,255,.65);
+  box-shadow:inset 0 0 0 1px rgba(178,125,44,.35),0 10px 24px -16px rgba(80,40,10,.5);transition:opacity .35s,transform .35s}
+.quote.swap{opacity:0;transform:translateY(6px)}
+.quote::before{content:'“';position:absolute;top:-7cqw;left:50%;transform:translateX(-50%);font-family:Georgia,serif;font-size:20cqw;line-height:1;color:var(--gold)}
+.quote blockquote{margin:0;font-style:italic;font-weight:500;font-size:6.6cqw;line-height:1.3;color:var(--navy)}
+.quote figcaption{margin-top:3cqh;display:flex;flex-direction:column;gap:.6cqh}
+.who{font-family:'Cinzel',Georgia,serif;font-weight:600;font-size:3.9cqw;letter-spacing:.05em;color:var(--red)}
+.src{font-size:3.9cqw;color:#6d5d55;font-style:italic}
+.read-more{margin-top:2.4cqh;font-size:4.2cqw;color:var(--navy);text-decoration:none;border-bottom:1px solid rgba(27,33,71,.35)}
+.msg-foot{margin-top:3cqh;display:flex;flex-direction:column;align-items:center;gap:1.6cqh}
+.msg-dots{display:flex;gap:1.6cqw}
+.msg-dots i{width:1.8cqw;height:1.8cqw;border-radius:50%;background:rgba(200,16,46,.22)}
+.msg-dots i.on{background:var(--red)}
+
+/* ---------- Nacimiento ---------- */
+.scene{position:relative;width:100%;display:flex;flex-direction:column;align-items:center}
+.bethlehem.sm{width:24cqw;height:24cqw;margin-bottom:-7cqw}
+.nativity.dark{color:var(--navy);width:94%;max-height:34cqh;flex:none;margin:0;filter:none}
+.verse{margin:3cqh 0 .8cqh;font-style:italic;font-weight:600;font-size:6.2cqw;line-height:1.3;color:var(--red)}
+.verse-ref{margin:0;font-family:'Cinzel',Georgia,serif;font-size:3.6cqw;letter-spacing:.12em;color:var(--gold)}
+.lead{margin:3cqh 0 0;font-size:4.9cqw;line-height:1.4;color:#3d3552}
+
+/* ---------- Detalles ---------- */
+.info{list-style:none;margin:0 0 3cqh;padding:0;display:flex;flex-direction:column;gap:1.8cqh;width:100%;text-align:left}
+.info li{display:flex;align-items:center;gap:4cqw;padding:3cqw 4cqw;border-radius:12px;background:rgba(255,255,255,.72);
+  box-shadow:inset 0 0 0 1px rgba(178,125,44,.3),0 6px 14px -12px rgba(80,40,10,.6)}
+.info .ico{flex:0 0 auto;width:11cqw;height:11cqw;display:grid;place-items:center;border-radius:50%;color:#fff;
+  background:linear-gradient(160deg,#d61a38,var(--red-d));box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--gold)}
+.info .ico svg{width:55%;height:55%}
+.info small{display:block;font-family:'Cinzel',Georgia,serif;font-size:3.1cqw;letter-spacing:.14em;color:#a8823f}
+.info b{display:block;font-weight:600;font-size:5.4cqw;color:var(--navy);line-height:1.15}
+.actions{display:flex;flex-direction:column;gap:1.6cqh;width:100%}
+.btn{display:block;text-align:center;text-decoration:none;font-family:'Cinzel',Georgia,serif;font-weight:600;font-size:3.7cqw;letter-spacing:.06em;
+  padding:3.2cqw 4cqw;border-radius:99px;color:var(--navy);background:#fffaf0;border:1.5px solid var(--gold);cursor:pointer}
+.btn.primary{color:#fff;border:0;background:linear-gradient(180deg,#d61a38,var(--red-d));box-shadow:0 6px 14px rgba(155,12,36,.35)}
+.btn.ghost{background:transparent;font-size:3.3cqw;padding:2.2cqw 5cqw}
+.btn.light{background:rgba(255,255,255,.08);color:var(--gold-l);border-color:rgba(241,208,138,.6)}
+.btn:active{transform:translateY(1px)}
+.closing{margin:3cqh 0 0;font-style:italic;font-weight:600;color:var(--red);font-size:6cqw;line-height:1.25}
+
+/* ---------- Contraportada ---------- */
+.backcover .bethlehem{width:42cqw;height:42cqw;margin-bottom:-4cqw}
+.merry{margin:0;font-style:italic;font-weight:600;font-size:13cqw;line-height:1;color:#fff6e3;text-shadow:0 2px 12px rgba(0,0,0,.4)}
+.motto{margin:2cqh 0 0;font-family:'Cinzel',Georgia,serif;font-size:4.6cqw;letter-spacing:.2em;color:var(--gold-l)}
+.rule{width:60%;margin:3cqh 0 4cqh;border-top:1px solid rgba(241,208,138,.5);position:relative;display:flex;justify-content:center}
+.rule svg{width:7cqw;height:7cqw;margin-top:-3.6cqw;background:#1f2450;padding:0 1cqw;box-sizing:content-box}
+.restart{font-size:3.4cqw;padding:2.6cqw 6cqw}
+
+/* ---------- Controles ---------- */
+.controls{display:flex;align-items:center;gap:16px}
+.nav-btn{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--gold);background:rgba(27,33,71,.75);color:var(--gold-l);
+  font-size:26px;line-height:1;display:grid;place-items:center;padding:0 0 3px;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.35);font-family:Georgia,serif}
+.nav-btn:disabled{opacity:.3;cursor:default}
+.dots{display:flex;gap:8px}
+.dots button{width:9px;height:9px;padding:0;border:0;border-radius:99px;background:rgba(241,208,138,.35);cursor:pointer;transition:width .3s,background .3s}
+.dots button[aria-current=true]{width:24px;background:linear-gradient(90deg,var(--red),#e3b55a)}
+@media (hover:hover){ .btn:hover{filter:brightness(1.06)} .nav-btn:not(:disabled):hover{background:rgba(200,16,46,.6)} }
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important}
+  :root{--turn:.01s}
+}
+
+</style>
+</head>
+<body>
+
+<!-- Dibujos (originales, en SVG) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0c2"/><stop offset=".45" stop-color="#e3b55a"/><stop offset="1" stop-color="#b27d2c"/></linearGradient>
+    <linearGradient id="g-gold-v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6dc9c"/><stop offset="1" stop-color="#c9923a"/></linearGradient>
+    <radialGradient id="g-shine" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset=".35" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></radialGradient>
+    <radialGradient id="g-glow"><stop offset="0" stop-color="#fff6d6" stop-opacity=".95"/><stop offset=".35" stop-color="#f3c96b" stop-opacity=".55"/><stop offset="1" stop-color="#f3c96b" stop-opacity="0"/></radialGradient>
+  </defs>
+  <symbol id="i-bauble" viewBox="0 0 60 72">
+    <rect x="23" y="2" width="14" height="10" rx="2" fill="url(#g-gold)"/>
+    <circle cx="30" cy="42" r="27" fill="currentColor"/>
+    <path d="M7 40q23 11 46 0" stroke="url(#g-gold)" stroke-width="2.4" fill="none"/>
+    <path d="M30 27l2.2 5 5.3.4-4 3.4 1.3 5.2-4.8-2.9-4.8 2.9 1.3-5.2-4-3.4 5.3-.4z" fill="url(#g-gold)" opacity=".9" transform="translate(0 22)"/>
+    <circle cx="30" cy="42" r="27" fill="url(#g-shine)"/>
+  </symbol>
+  <symbol id="i-star" viewBox="0 0 50 50">
+    <path d="M25 2l6.6 15.6 16.9 1.3-12.9 11 4 16.5L25 37.5l-14.6 8.9 4-16.5-12.9-11 16.9-1.3z" fill="url(#g-gold)"/>
+  </symbol>
+  <symbol id="i-sparkle" viewBox="-20 -20 40 40">
+    <path d="M0-19C1.5-5 5-1.5 19 0 5 1.5 1.5 5 0 19-1.5 5-5 1.5-19 0-5-1.5-1.5-5 0-19z" fill="currentColor"/>
+  </symbol>
+  <!-- Estrella de Belén con destellos -->
+  <symbol id="i-bethlehem" viewBox="-100 -100 200 200">
+    <circle r="95" fill="url(#g-glow)"/>
+    <g fill="#fff7dc">
+      <path d="M0-92C3-20 6-8 0 0-6-8-3-20 0-92z"/><path d="M0 92C3 20 6 8 0 0-6 8-3 20 0 92z"/>
+      <path d="M-70 0C-15-3-6-5 0 0-6 5-15 3-70 0z"/><path d="M70 0C15-3 6-5 0 0 6 5 15 3 70 0z"/>
+      <path d="M-40-40C-8-10-4-5 0 0-5-4-10-8-40-40z" opacity=".8"/><path d="M40-40C8-10 4-5 0 0 5-4 10-8 40-40z" opacity=".8"/>
+      <path d="M-40 40C-8 10-4 5 0 0-5 4-10 8-40 40z" opacity=".8"/><path d="M40 40C8 10 4 5 0 0 5 4 10 8 40 40z" opacity=".8"/>
+    </g>
+    <circle r="7" fill="#fff"/>
+  </symbol>
+  <!-- Escena del nacimiento -->
+  <symbol id="i-nativity" viewBox="0 0 400 260">
+    <ellipse cx="205" cy="214" rx="74" ry="50" fill="url(#g-glow)"/>
+    <g fill="currentColor">
+      <!-- Establo -->
+      <path d="M40 122L200 36l160 86-10 11L200 54 50 133z"/>
+      <rect x="66" y="122" width="9" height="124" rx="2"/><rect x="325" y="122" width="9" height="124" rx="2"/>
+      <!-- Oveja -->
+      <path d="M86 238c-6 0-10-4-9-9 1-4 5-6 9-5 1-4 6-7 11-5 4-3 10-2 12 2 5 0 8 4 7 8 2 4-1 9-6 9z"/>
+      <ellipse cx="80" cy="226" rx="5.5" ry="4.5" transform="rotate(-20 80 226)"/>
+      <path d="M90 237v9M106 237v9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      <!-- María, arrodillada con la cabeza inclinada -->
+      <path d="M112 246c3-22 9-42 19-57 3-21 8-36 20-40 12-3 22 7 23 19 1 8-2 14-6 18 9 6 19 11 28 14l1 7c-11 1-20 0-27-1 8 9 16 22 21 40z"/>
+      <!-- Pesebre con el Niño -->
+      <path d="M180 214h52l-8 16h-36z"/>
+      <path d="M190 230l-10 16M222 230l10 16M186 238h40" stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <path d="M190 211c4-7 26-8 34-2 3 3 0 7-6 7h-24c-4 0-6-2-4-5z"/>
+      <circle cx="191" cy="207" r="6"/>
+      <!-- José, de pie con su cayado -->
+      <path d="M246 246l6-64c1-18 2-32 6-42 2-12 9-19 18-18 10 1 15 10 14 21 3 13 6 32 8 51l4 52z"/>
+      <path d="M259 139c-5 2-9 6-9 11 3 1 6 3 7 7 2-6 3-12 2-18z"/>
+      <path d="M262 176c-6 2-14 3-20 2" stroke="currentColor" stroke-width="7" stroke-linecap="round" fill="none"/>
+      <path d="M240 246V120c0-12-12-14-15-6" stroke="currentColor" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+      <!-- Suelo -->
+      <path d="M18 246q92-7 182-2t182 2v6H18z"/>
+    </g>
+  </symbol>
+</svg>
+
+<!-- Cielo nocturno -->
+<div class="sky" aria-hidden="true"><div class="stars" id="stars"></div><span class="shooting"></span></div>
+
+<!-- Decoración -->
+<div class="decor" aria-hidden="true">
+  <span class="hang" style="--x:3%;--len:40px;--d:-1s"><svg><use href="#i-bauble" style="color:#c8102e"/></svg></span>
+  <span class="hang" style="--x:12%;--len:72px;--d:-2.2s;--s:.8"><svg><use href="#i-bauble" style="color:#d9a441"/></svg></span>
+  <span class="hang" style="--x:21%;--len:26px;--d:-.4s;--s:.65"><svg><use href="#i-bauble" style="color:#f3ead6"/></svg></span>
+  <span class="hang" style="--x:76%;--len:30px;--d:-1.7s;--s:.65"><svg><use href="#i-bauble" style="color:#f3ead6"/></svg></span>
+  <span class="hang" style="--x:85%;--len:64px;--d:-.9s;--s:.85"><svg><use href="#i-bauble" style="color:#c8102e"/></svg></span>
+  <span class="hang" style="--x:94%;--len:38px;--d:-2.6s"><svg><use href="#i-bauble" style="color:#d9a441"/></svg></span>
+  <svg class="twinkle" style="left:5%;top:40%"><use href="#i-star"/></svg>
+  <svg class="twinkle" style="right:6%;top:34%;--d:-1.1s"><use href="#i-star"/></svg>
+  <svg class="twinkle sm" style="left:9%;bottom:18%;--d:-.5s"><use href="#i-star"/></svg>
+  <svg class="twinkle sm" style="right:10%;bottom:24%;--d:-1.8s"><use href="#i-star"/></svg>
+  <svg class="garland-top" viewBox="0 0 1000 60" preserveAspectRatio="none"><path d="M0 4Q125 46 250 12T500 12T750 12T1000 4" fill="none" stroke="#3b4a2a" stroke-width="2.5"/><g id="topbulbs"></g></svg>
+</div>
+
+<main class="stage">
+  <p class="hint" id="hint">✦ Toca la portada para abrir ✦</p>
+
+  <div class="book" id="book" role="region" aria-roledescription="libro" aria-label="Invitación: Cena Navideña, Barrio Circuito" tabindex="0">
+
+    <!-- 0 · PORTADA -->
+    <section class="page cover" data-label="Portada">
+      <svg class="lights" viewBox="0 0 400 46" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 6Q50 34 100 12T200 12T300 12T400 6" fill="none" stroke="#7a6a3a" stroke-width="2"/>
+        <g class="bulbs">
+          <circle cx="22" cy="20" r="5.5" fill="#ffe7a3"/><circle cx="62" cy="24" r="5.5" fill="#e0263f"/>
+          <circle cx="104" cy="15" r="5.5" fill="#f3c96b"/><circle cx="146" cy="24" r="5.5" fill="#fff4d6"/>
+          <circle cx="190" cy="15" r="5.5" fill="#e0263f"/><circle cx="232" cy="22" r="5.5" fill="#f3c96b"/>
+          <circle cx="272" cy="18" r="5.5" fill="#fff4d6"/><circle cx="314" cy="22" r="5.5" fill="#e0263f"/>
+          <circle cx="352" cy="14" r="5.5" fill="#ffe7a3"/><circle cx="386" cy="11" r="5.5" fill="#f3c96b"/>
+        </g>
+      </svg>
+      <div class="cover-stars" aria-hidden="true">
+        <svg style="left:14%;top:22%"><use href="#i-sparkle"/></svg><svg style="left:80%;top:17%;--d:-.7s"><use href="#i-sparkle"/></svg>
+        <svg style="left:24%;top:44%;--d:-1.3s" class="xs"><use href="#i-sparkle"/></svg><svg style="left:72%;top:40%;--d:-.3s" class="xs"><use href="#i-sparkle"/></svg>
+        <svg style="left:88%;top:58%;--d:-1.8s" class="xs"><use href="#i-sparkle"/></svg><svg style="left:9%;top:62%;--d:-2.1s" class="xs"><use href="#i-sparkle"/></svg>
+      </div>
+      <div class="cover-body">
+        <p class="kicker">Navidad 2026</p>
+        <div class="arch-wrap">
+          <div class="arch">
+            <img src="assets/portada.jpg" alt="María y José caminan hacia Belén junto a un burrito">
+          </div>
+          <svg class="bethlehem on-arch" aria-hidden="true"><use href="#i-bethlehem"/></svg>
+        </div>
+        <h1><span>Cena</span><em>Navideña</em></h1>
+        <div class="ribbon"><span>Barrio Circuito</span></div>
+        <span class="tap-chip" aria-hidden="true">Toca para abrir <b>›</b></span>
+      </div>
+    </section>
+
+    <!-- 1 · MENSAJE (cambia en cada visita) -->
+    <section class="page message-page" data-label="Mensaje de Navidad">
+      <div class="page-body center">
+        <svg class="mini-star" aria-hidden="true"><use href="#i-star"/></svg>
+        <p class="eyebrow">Un mensaje para ti</p>
+        <figure class="quote" id="quote">
+          <blockquote id="q-text">«La Navidad tiene la capacidad divina de reunirnos como familia, amigos y comunidades».</blockquote>
+          <figcaption>
+            <span class="who" id="q-who">Élder L. Whitney Clayton</span>
+            <span class="src" id="q-src">«No temáis», Devocional de Navidad 2015</span>
+          </figcaption>
+        </figure>
+        <a class="read-more" id="q-link" target="_blank" rel="noopener" href="https://www.churchofjesuschrist.org/study/broadcasts/article/christmas-devotional/2015/12/fear-not?lang=spa">Leer el mensaje completo ↗</a>
+        <div class="msg-foot">
+          <span class="msg-dots" id="q-dots" aria-hidden="true"></span>
+          <button class="btn ghost" type="button" id="q-next">Ver otro mensaje ↻</button>
+        </div>
+      </div>
+      <span class="folio">1</span>
+    </section>
+
+    <!-- 2 · NACIMIENTO -->
+    <section class="page nativity-page" data-label="El nacimiento">
+      <div class="page-body center">
+        <div class="scene">
+          <svg class="bethlehem sm" aria-hidden="true"><use href="#i-bethlehem"/></svg>
+          <svg class="nativity dark" role="img" aria-label="María, José y el niño Jesús en el pesebre"><use href="#i-nativity"/></svg>
+        </div>
+        <blockquote class="verse">«¡Gloria en las alturas a Dios, y en la tierra paz, buena voluntad para con los hombres!»</blockquote>
+        <p class="verse-ref">Lucas 2:14</p>
+        <p class="lead">Celebremos juntos el nacimiento del Salvador con una noche de convivencia, gratitud y alegría.</p>
+      </div>
+      <span class="folio">2</span>
+    </section>
+
+    <!-- 3 · DETALLES -->
+    <section class="page details-page" data-label="Te esperamos">
+      <div class="page-body center">
+        <p class="ornament" aria-hidden="true">✦ ✧ ✦</p>
+        <h2>Te esperamos</h2>
+        <ul class="info">
+          <li><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span><small>Fecha</small><b>Viernes 18 de diciembre</b></span></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg></span><span><small>Hora</small><b>7:00 p. m.</b></span></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.6 7-12.2A7 7 0 0 0 5 9.8C5 15.4 12 22 12 22z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9.8" r="2.6" fill="currentColor"/></svg></span><span><small>Lugar</small><b>Edificio Tlatelolco</b></span></li>
+        </ul>
+        <div class="actions">
+          <a class="btn primary" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Guerrero%20268%2C%20Buenavista%2C%20Cuauht%C3%A9moc%2C%2006350%20Ciudad%20de%20M%C3%A9xico%2C%20CDMX">Cómo llegar</a>
+          <a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Cena%20Navide%C3%B1a%20%C2%B7%20Barrio%20Circuito&amp;dates=20261218T190000/20261218T220000&amp;ctz=America/Mexico_City&amp;location=Edificio%20Tlatelolco%2C%20Av.%20Guerrero%20268%2C%20Buenavista%2C%20Cuauht%C3%A9moc%2C%2006350%20Ciudad%20de%20M%C3%A9xico%2C%20CDMX">Agregar al calendario</a>
+        </div>
+        <p class="closing">¡Ven a compartir la mesa<br>y el espíritu de la Navidad!</p>
+      </div>
+      <span class="folio">3</span>
+    </section>
+
+    <!-- 4 · CONTRAPORTADA -->
+    <section class="page backcover" data-label="Contraportada">
+      <div class="cover-stars" aria-hidden="true">
+        <svg style="left:14%;top:22%"><use href="#i-sparkle"/></svg><svg style="left:80%;top:17%;--d:-.7s"><use href="#i-sparkle"/></svg>
+        <svg style="left:24%;top:44%;--d:-1.3s" class="xs"><use href="#i-sparkle"/></svg><svg style="left:72%;top:40%;--d:-.3s" class="xs"><use href="#i-sparkle"/></svg>
+        <svg style="left:88%;top:58%;--d:-1.8s" class="xs"><use href="#i-sparkle"/></svg><svg style="left:9%;top:62%;--d:-2.1s" class="xs"><use href="#i-sparkle"/></svg>
+      </div>
+      <div class="page-body center">
+        <svg class="bethlehem" aria-hidden="true"><use href="#i-bethlehem"/></svg>
+        <p class="merry">¡Feliz Navidad!</p>
+        <p class="motto">Barrio Circuito</p>
+        <div class="rule" aria-hidden="true"><svg><use href="#i-star"/></svg></div>
+        <button class="btn light restart" type="button" data-go="0">↺ Volver a la portada</button>
+      </div>
+    </section>
+  </div>
+
+  <nav class="controls" aria-label="Navegación del libro">
+    <button class="nav-btn" id="prev" type="button" aria-label="Página anterior">‹</button>
+    <div class="dots" id="dots"></div>
+    <button class="nav-btn" id="next" type="button" aria-label="Página siguiente">›</button>
+  </nav>
+  <p class="sr-only" id="live" aria-live="polite"></p>
+</main>
+
+<script>
+
+(() => {
+  'use strict';
+  const book = document.getElementById('book');
+  const hint = document.getElementById('hint');
+  const dotsEl = document.getElementById('dots');
+  const prevBtn = document.getElementById('prev');
+  const nextBtn = document.getElementById('next');
+  const live = document.getElementById('live');
+  const pages = Array.from(book.querySelectorAll('.page'));
+  const wide = window.matchMedia('(min-width: 860px)');
+  const TURN_MS = 900;
+
+  let mode = null;     // 'single' (celular) | 'spread' (escritorio)
+  let state = 0;       // vista actual
+  let leaves = [];
+  let views = [];      // páginas visibles en cada vista
+
+  /* ---------- Construcción del libro ---------- */
+  function build() {
+    const newMode = wide.matches ? 'spread' : 'single';
+    if (newMode === mode) return;
+    const firstVisible = views.length ? views[state][0] : 0;
+    mode = newMode;
+
+    pages.forEach(p => p.remove());
+    book.innerHTML = '';
+    const inner = document.createElement('div');
+    inner.className = 'book-inner';
+    leaves = [];
+
+    // En celular: una hoja por página. En escritorio: frente/vuelta en cada hoja.
+    const pairs = mode === 'single'
+      ? pages.slice(0, -1).map(p => [p, null])
+      : [[pages[0], pages[1]], [pages[2], pages[3]]];
+
+    pairs.forEach(([front, back]) => {
+      const leaf = document.createElement('div');
+      leaf.className = 'leaf';
+      leaf.appendChild(face('front', front));
+      leaf.appendChild(face('back', back));
+      inner.appendChild(leaf);
+      leaves.push(leaf);
+    });
+    const base = document.createElement('div');
+    base.className = 'leaf base';
+    base.appendChild(face('front', pages[pages.length - 1]));
+    inner.appendChild(base);
+    book.appendChild(inner);
+    book.dataset.mode = mode;
+
+    views = mode === 'single'
+      ? pages.map((_, i) => [i])
+      : [[0], [1, 2], [3, 4]];
+    state = Math.max(0, views.findIndex(v => v.includes(firstVisible)));
+
+    buildDots();
+    render(true);
+  }
+
+  function face(side, page) {
+    const f = document.createElement('div');
+    f.className = 'face ' + side + (page ? '' : ' blank');
+    if (page) f.appendChild(page);
+    return f;
+  }
+
+  function buildDots() {
+    dotsEl.innerHTML = '';
+    views.forEach((v, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', 'Ir a ' + v.map(n => pages[n].dataset.label).join(' y '));
+      b.addEventListener('click', () => goTo(i));
+      dotsEl.appendChild(b);
+    });
+  }
+
+  /* ---------- Render ---------- */
+  function render(instant) {
+    if (instant) book.classList.add('no-anim');
+    const n = leaves.length;
+    leaves.forEach((leaf, i) => {
+      const turned = i < state;
+      leaf.classList.toggle('turned', turned);
+      if (!leaf.dataset.flipping) leaf.style.zIndex = turned ? i + 1 : n * 2 - i;
+      leaf.querySelectorAll('a,button').forEach(el => {
+        const onFront = el.closest('.face.front');
+        const visible = turned ? !onFront : onFront;
+        el.tabIndex = visible ? 0 : -1;
+      });
+    });
+    book.querySelector('.base').style.zIndex = 0;
+    book.classList.toggle('closed', state === 0);
+
+    prevBtn.disabled = state === 0;
+    nextBtn.disabled = state === views.length - 1;
+    Array.from(dotsEl.children).forEach((d, i) => d.setAttribute('aria-current', i === state));
+
+    hint.textContent = state === 0
+      ? '✦ Toca la portada para abrir ✦'
+      : state === views.length - 1
+        ? '✦ ¡Feliz Navidad! ✦'
+        : (mode === 'single' ? '✦ Desliza o toca para pasar la hoja ✦' : '✦ Haz clic en la página para continuar ✦');
+    live.textContent = 'Página ' + (state + 1) + ' de ' + views.length + ': ' +
+      views[state].map(n => pages[n].dataset.label).join(' y ');
+
+    if (instant) requestAnimationFrame(() => requestAnimationFrame(() => book.classList.remove('no-anim')));
+  }
+
+  /* ---------- Navegación ---------- */
+  function step(dir) {
+    const target = state + dir;
+    if (target < 0 || target >= views.length) return false;
+    const leaf = leaves[dir > 0 ? state : state - 1];
+    if (leaf) {
+      leaf.dataset.flipping = '1';
+      leaf.style.zIndex = 100;
+      clearTimeout(leaf._t);
+      leaf._t = setTimeout(() => { delete leaf.dataset.flipping; render(); }, TURN_MS);
+    }
+    state = target;
+    render();
+    return true;
+  }
+  const next = () => step(1);
+  const prev = () => step(-1);
+
+  function goTo(target) {
+    const dir = Math.sign(target - state);
+    if (!dir) return;
+    (function tick() {
+      if (state === target) return;
+      step(dir);
+      if (state !== target) setTimeout(tick, 220);
+    })();
+  }
+
+  prevBtn.addEventListener('click', prev);
+  nextBtn.addEventListener('click', next);
+
+  /* Toque / clic sobre el libro */
+  let swiped = false;
+  book.addEventListener('click', e => {
+    if (swiped) { swiped = false; return; }
+    const go = e.target.closest('[data-go]');
+    if (go) { goTo(Number(go.dataset.go)); return; }
+    if (e.target.closest('a,button')) return;
+    if (state === 0) { next(); return; }
+    const r = book.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width;
+    const split = mode === 'single' ? 0.35 : 0.5;
+    x < split ? prev() : next();
+  });
+
+  /* Deslizar (celular) */
+  let sx = 0, sy = 0, st = 0;
+  book.addEventListener('touchstart', e => {
+    const t = e.changedTouches[0]; sx = t.clientX; sy = t.clientY; st = Date.now();
+  }, { passive: true });
+  book.addEventListener('touchend', e => {
+    const t = e.changedTouches[0];
+    const dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3 && Date.now() - st < 800) {
+      swiped = true;
+      dx < 0 ? next() : prev();
+      setTimeout(() => { swiped = false; }, 400);
+    }
+  }, { passive: true });
+
+  /* Teclado */
+  book.addEventListener('keydown', e => {
+    if (e.target !== book) return;
+    if (e.key === 'ArrowRight' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.target === book || e.target.closest('input,textarea')) return;
+    if (e.key === 'ArrowRight') next();
+    if (e.key === 'ArrowLeft') prev();
+  });
+
+  /* ---------- Cielo estrellado y foquitos ---------- */
+  function sky() {
+    const box = document.getElementById('stars');
+    const n = window.innerWidth < 600 ? 70 : 140;
+    let html = '';
+    for (let i = 0; i < n; i++) {
+      html += '<i style="left:' + (Math.random() * 100).toFixed(2) + '%;top:' + (Math.random() * 100).toFixed(2) +
+        '%;--s:' + (1 + Math.random() * 2.4).toFixed(1) + 'px;--t:' + (2 + Math.random() * 4).toFixed(1) +
+        's;--d:-' + (Math.random() * 6).toFixed(1) + 's"></i>';
+    }
+    box.innerHTML = html;
+    const g = document.getElementById('topbulbs');
+    const cols = ['#ffe7a3', '#e0263f', '#f3c96b', '#fff4d6'];
+    let b = '';
+    for (let i = 0; i < 24; i++) {
+      const x = 20 + i * 41.5;
+      const t = (x % 250) / 250;
+      const y = 4 + Math.sin(t * Math.PI) * 18 + 6;
+      b += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="5" fill="' + cols[i % 4] +
+        '" style="filter:drop-shadow(0 0 5px ' + cols[i % 4] + ');animation-delay:-' + (i % 3) * .5 + 's"/>';
+    }
+    g.innerHTML = b;
+  }
+
+  /* ---------- Mensajes que cambian en cada visita ---------- */
+  const MSGS = [
+    { q: 'La Navidad tiene la capacidad divina de reunirnos como familia, amigos y comunidades.',
+      who: 'Élder L. Whitney Clayton', src: '«No temáis», Devocional de Navidad 2015',
+      url: 'https://www.churchofjesuschrist.org/study/broadcasts/article/christmas-devotional/2015/12/fear-not?lang=spa' },
+    { q: 'La calidez y la luz de la Navidad es la Luz de Cristo.',
+      who: 'Presidente Dallin H. Oaks', src: '«Celebrar la Navidad», Devocional de Navidad 2024',
+      url: 'https://www.churchofjesuschrist.org/study/broadcasts/christmas-devotional/2024/12/14oaks?lang=spa' },
+    { q: 'Aun con incertidumbres y dificultades, para los justos al final todo sale bien.',
+      who: 'Élder Neil L. Andersen', src: 'Devocional de Navidad 2022',
+      url: 'https://www.churchofjesuschrist.org/study/broadcasts/christmas-devotional/2022/12/13andersen?lang=spa' },
+    { q: 'Las Navidades más memorables pueden ser aquéllas que son más humildes.',
+      who: 'Presidente Dieter F. Uchtdorf', src: '«Llenar el mundo con el amor de Cristo», Liahona, dic. 2014',
+      url: 'https://www.churchofjesuschrist.org/study/liahona/2014/12/fill-the-world-with-christs-love?lang=spa' },
+    { q: 'Este año todavía hay tiempo para extender una mano de ayuda.',
+      who: 'Presidente Thomas S. Monson', src: '«Hagan tiempo para el Salvador», Liahona, dic. 2015',
+      url: 'https://www.churchofjesuschrist.org/study/liahona/2015/12/make-time-for-the-savior?lang=spa' }
+  ];
+  let msgIndex = 0;
+  function showMsg(i, animate) {
+    const m = MSGS[i], fig = document.getElementById('quote');
+    const apply = () => {
+      document.getElementById('q-text').textContent = '«' + m.q + '»';
+      document.getElementById('q-who').textContent = m.who;
+      document.getElementById('q-src').textContent = m.src;
+      document.getElementById('q-link').href = m.url;
+      document.getElementById('q-dots').innerHTML = MSGS.map((_, k) => '<i' + (k === i ? ' class="on"' : '') + '></i>').join('');
+      fig.classList.remove('swap');
+    };
+    if (animate) { fig.classList.add('swap'); setTimeout(apply, 300); } else apply();
+  }
+  function messages() {
+    const forced = parseInt(new URLSearchParams(location.search).get('m'), 10);
+    if (forced >= 1 && forced <= MSGS.length) {
+      msgIndex = forced - 1;
+    } else {
+      try {
+        const last = parseInt(localStorage.getItem('cena-navidena-msg'), 10);
+        msgIndex = isNaN(last) ? Math.floor(Math.random() * MSGS.length) : (last + 1) % MSGS.length;
+        localStorage.setItem('cena-navidena-msg', msgIndex);
+      } catch (e) {
+        msgIndex = Math.floor(Math.random() * MSGS.length);
+      }
+    }
+    showMsg(msgIndex, false);
+    document.getElementById('q-next').addEventListener('click', () => {
+      msgIndex = (msgIndex + 1) % MSGS.length;
+      showMsg(msgIndex, true);
+    });
+  }
+
+  build();
+  sky();
+  messages();
+  (wide.addEventListener ? wide.addEventListener('change', build) : wide.addListener(build));
+})();
+
+
+</script>
+</body>
+</html>
