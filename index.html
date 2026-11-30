@@ -358,7 +358,6 @@ h2{font-family:'Cinzel',Georgia,serif;font-weight:600;color:var(--red);font-size
         <a class="read-more" id="q-link" target="_blank" rel="noopener" href="https://www.churchofjesuschrist.org/study/broadcasts/article/christmas-devotional/2015/12/fear-not?lang=spa">Leer el mensaje completo ↗</a>
         <div class="msg-foot">
           <span class="msg-dots" id="q-dots" aria-hidden="true"></span>
-          <button class="btn ghost" type="button" id="q-next">Ver otro mensaje ↻</button>
         </div>
       </div>
       <span class="folio">1</span>
@@ -637,15 +636,15 @@ h2{font-family:'Cinzel',Georgia,serif;font-weight:600;color:var(--red);font-size
     { q: 'La calidez y la luz de la Navidad es la Luz de Cristo.',
       who: 'Presidente Dallin H. Oaks', src: '«Celebrar la Navidad», Devocional de Navidad 2024',
       url: 'https://www.churchofjesuschrist.org/study/broadcasts/christmas-devotional/2024/12/14oaks?lang=spa' },
-    { q: 'Aun con incertidumbres y dificultades, para los justos al final todo sale bien.',
-      who: 'Élder Neil L. Andersen', src: 'Devocional de Navidad 2022',
-      url: 'https://www.churchofjesuschrist.org/study/broadcasts/christmas-devotional/2022/12/13andersen?lang=spa' },
+    { q: 'Que sea un tiempo de paz porque hemos encontrado paz en Sus enseñanzas.',
+      who: 'Presidente Thomas S. Monson', src: '«Una estrella brillante y resplandeciente», Devocional de Navidad 2010',
+      url: 'https://www.churchofjesuschrist.org/study/broadcasts/article/christmas-devotional/2010/12/030?lang=spa' },
     { q: 'Las Navidades más memorables pueden ser aquéllas que son más humildes.',
       who: 'Presidente Dieter F. Uchtdorf', src: '«Llenar el mundo con el amor de Cristo», Liahona, dic. 2014',
       url: 'https://www.churchofjesuschrist.org/study/liahona/2014/12/fill-the-world-with-christs-love?lang=spa' },
-    { q: 'Este año todavía hay tiempo para extender una mano de ayuda.',
-      who: 'Presidente Thomas S. Monson', src: '«Hagan tiempo para el Salvador», Liahona, dic. 2015',
-      url: 'https://www.churchofjesuschrist.org/study/liahona/2015/12/make-time-for-the-savior?lang=spa' }
+    { q: 'Venid, adorémosle: a Cristo, el Señor.',
+      who: 'Presidente Russell M. Nelson', src: '«Venid, adoremos», Devocional de Navidad 2023',
+      url: 'https://www.churchofjesuschrist.org/study/broadcasts/christmas-devotional/2023/12/14nelson?lang=spa' }
   ];
   let msgIndex = 0;
   function showMsg(i, animate) {
@@ -674,10 +673,15 @@ h2{font-family:'Cinzel',Georgia,serif;font-weight:600;color:var(--red);font-size
       }
     }
     showMsg(msgIndex, false);
-    document.getElementById('q-next').addEventListener('click', () => {
-      msgIndex = (msgIndex + 1) % MSGS.length;
-      showMsg(msgIndex, true);
-    });
+    // Mientras se lee la invitación, el mensaje cambia solo cada 9 segundos
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setInterval(() => {
+        if (document.hidden) return;
+        msgIndex = (msgIndex + 1) % MSGS.length;
+        showMsg(msgIndex, true);
+        try { localStorage.setItem('cena-navidena-msg', msgIndex); } catch (e) {}
+      }, 9000);
+    }
   }
 
   build();
