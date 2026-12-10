@@ -178,6 +178,14 @@ h2{font-family:'Cinzel',Georgia,serif;font-weight:600;color:var(--red);font-size
 .msg-dots i{width:1.8cqw;height:1.8cqw;border-radius:50%;background:rgba(200,16,46,.22)}
 .msg-dots i.on{background:var(--red)}
 
+/* ---------- Trae a alguien ---------- */
+.hearts{width:30cqw;height:20cqw;margin-bottom:1cqh;filter:drop-shadow(0 6px 10px rgba(155,12,36,.25))}
+.bring-page .eyebrow{margin:1cqh 0 1cqh;font-size:3.6cqw}
+.bring-page h2{margin:0 0 2.6cqh}
+.bring-page .lead{margin:0}
+.warm{margin:2.6cqh 0 3.4cqh;font-style:italic;font-weight:600;font-size:5.6cqw;line-height:1.3;color:var(--red)}
+.btn.share{width:auto;padding:3.2cqw 8cqw}
+
 /* ---------- Nacimiento ---------- */
 .scene{position:relative;width:100%;display:flex;flex-direction:column;align-items:center}
 .bethlehem.sm{width:24cqw;height:24cqw;margin-bottom:-7cqw}
@@ -379,7 +387,24 @@ h2{font-family:'Cinzel',Georgia,serif;font-weight:600;color:var(--red);font-size
       <span class="folio">1</span>
     </section>
 
-    <!-- 2 · NACIMIENTO -->
+    <!-- 2 · TRAE A ALGUIEN -->
+    <section class="page bring-page" data-label="Trae a alguien especial">
+      <div class="page-body center">
+        <svg class="hearts" viewBox="0 0 120 80" aria-hidden="true">
+          <path d="M44 72C20 56 6 43 6 27 6 15 15 7 26 7c8 0 14 4 18 11 4-7 10-11 18-11 11 0 20 8 20 20 0 16-14 29-38 45z" fill="#c8102e"/>
+          <path d="M78 74C58 61 46 50 46 37c0-10 8-17 17-17 7 0 12 3 15 9 3-6 8-9 15-9 9 0 17 7 17 17 0 13-12 24-32 37z" fill="url(#g-gold)" opacity=".95"/>
+          <use href="#i-sparkle" x="92" y="2" width="22" height="22" style="color:#c9ced8"/>
+        </svg>
+        <p class="eyebrow">Una invitación para compartir</p>
+        <h2>Trae a alguien especial</h2>
+        <p class="lead">La Navidad se vive mejor en compañía. Comparte este bello momento invitando a un amigo, a tu familia o a alguien que desee conocer el evangelio de Jesucristo.</p>
+        <p class="warm">En nuestra mesa hay un lugar para cada persona.</p>
+        <button class="btn primary share" type="button" id="share">Compartir invitación</button>
+      </div>
+      <span class="folio">2</span>
+    </section>
+
+    <!-- 3 · NACIMIENTO -->
     <section class="page nativity-page" data-label="El nacimiento">
       <div class="page-body center">
         <div class="scene">
@@ -390,7 +415,7 @@ h2{font-family:'Cinzel',Georgia,serif;font-weight:600;color:var(--red);font-size
         <p class="verse-ref">Lucas 2:14</p>
         <p class="lead">Celebremos juntos el nacimiento del Salvador con una noche de convivencia, gratitud y alegría.</p>
       </div>
-      <span class="folio">2</span>
+      <span class="folio">3</span>
     </section>
 
     <!-- 3 · PROGRAMA -->
@@ -400,15 +425,15 @@ h2{font-family:'Cinzel',Georgia,serif;font-weight:600;color:var(--red);font-size
         <h2>Programa</h2>
         <ol class="timeline">
           <li><time>19:00</time><span><b>Bienvenida</b><small>Oración inicial</small></span></li>
-          <li><time>19:30</time><span><b>Programa navideño</b><small>Presentación de organizaciones: <br>Primaria, Mujeres Jóvenes y Hombres Jóvenes</small><small>Presentaciones individuales</small></span></li>
+          <li><time>19:30</time><span><b>Programa navideño</b><small>Presentación de organizaciones:<br>Primaria, Mujeres Jóvenes y Hombres Jóvenes</small><small>Presentaciones individuales</small></span></li>
           <li><time>20:00</time><span><b>Cena</b><small>Oración para bendecir los alimentos</small></span></li>
           <li><time>21:00</time><span><b>Baile</b></span></li>
           <li><time>22:00</time><span><b>Piñatas</b></span></li>
-          <li><time>23:00</time><span><b>Cierre de la actividad</b><small>Rifa de centros de mesa</small><small>Oración final</small>
+          <li><time>23:00</time><span><b>Cierre de la actividad</b><small>Rifa de centros de mesa</small><small>Oración final</small></span></li>
           <li><time>23:10</time><span><b>Limpieza</b></span></li>
         </ol>
       </div>
-      <span class="folio">3</span>
+      <span class="folio">4</span>
     </section>
 
     <!-- 4 · DETALLES -->
@@ -427,7 +452,7 @@ h2{font-family:'Cinzel',Georgia,serif;font-weight:600;color:var(--red);font-size
         </div>
         <p class="closing">¡Ven a compartir la mesa<br>y el espíritu de la Navidad!</p>
       </div>
-      <span class="folio">4</span>
+      <span class="folio">5</span>
     </section>
 
     <!-- 5 · CONTRAPORTADA -->
@@ -730,6 +755,18 @@ h2{font-family:'Cinzel',Georgia,serif;font-weight:600;color:var(--red);font-size
       }, 9000);
     }
   }
+
+  /* ---------- Compartir invitación ---------- */
+  const shareBtn = document.getElementById('share');
+  if (shareBtn) shareBtn.addEventListener('click', async () => {
+    const url = location.origin + location.pathname;
+    const text = '🎄 Te invito a la Cena Navideña del Barrio Circuito. Viernes 18 de diciembre, 7:00 p. m., Edificio Tlatelolco. ¡Abre la invitación!';
+    if (navigator.share) {
+      try { await navigator.share({ title: 'Cena Navideña · Barrio Circuito', text, url }); } catch (e) {}
+    } else {
+      window.open('https://wa.me/?text=' + encodeURIComponent(text + ' ' + url), '_blank', 'noopener');
+    }
+  });
 
   build();
   sky();
