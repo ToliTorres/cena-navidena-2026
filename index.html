@@ -48,7 +48,7 @@ body{margin:0;min-height:var(--vh);color:var(--ink);font-family:'Cormorant Garam
   background:radial-gradient(ellipse at 80% 110%,rgba(227,181,90,.22),transparent 55%),radial-gradient(ellipse at 10% 100%,rgba(223,226,232,.14),transparent 60%)}
 .stars i{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:#fff8e1;box-shadow:0 0 6px #ffe7a3;
   animation:blink var(--t) ease-in-out var(--d) infinite}
-@keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes blink{0%,100%{opacity:.45}50%{opacity:.95}}
 .shooting{position:absolute;top:12%;left:-10%;width:120px;height:2px;border-radius:2px;
   background:linear-gradient(90deg,transparent,#fff6d6);transform:rotate(18deg);opacity:0;animation:shoot 9s ease-in 3s infinite}
 @keyframes shoot{0%{transform:translate(0,0) rotate(18deg);opacity:0}2%{opacity:1}9%{transform:translate(70vw,23vw) rotate(18deg);opacity:0}100%{opacity:0}}
@@ -61,7 +61,7 @@ body{margin:0;min-height:var(--vh);color:var(--ink);font-family:'Cormorant Garam
 .hang::before{content:'';display:block;margin:0 auto;width:1.5px;height:var(--len);background:linear-gradient(#a9aeb8,#f1f3f6)}
 .hang svg{display:block;width:100%;aspect-ratio:60/72;margin-top:-2px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))}
 @keyframes swing{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
-.twinkle{position:absolute;width:30px;height:30px;filter:drop-shadow(0 0 8px rgba(241,208,138,.8));animation:twinkle 2.6s ease-in-out var(--d,0s) infinite}
+.twinkle{position:absolute;width:30px;height:30px;filter:drop-shadow(0 0 8px rgba(241,208,138,.8));animation:softglow 8s ease-in-out var(--d,0s) infinite}
 .twinkle.sm{width:20px;height:20px}
 @keyframes twinkle{0%,100%{opacity:.55;transform:scale(.8) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(18deg)}}
 @keyframes bulb{50%{opacity:.4}}
@@ -110,7 +110,7 @@ body{margin:0;min-height:var(--vh);color:var(--ink);font-family:'Cormorant Garam
 .page-body.center{align-items:center;text-align:center}
 .folio{position:absolute;bottom:4.2cqw;left:50%;transform:translateX(-50%);font-family:'Cinzel',Georgia,serif;font-size:3.2cqw;color:#a8823f;letter-spacing:.2em}
 h2{font-family:'Cinzel',Georgia,serif;font-weight:600;color:var(--red);font-size:8.6cqw;letter-spacing:.04em;line-height:1.05;margin:1cqh 0 3cqh;text-align:center}
-.ornament{margin:0;color:var(--gold);letter-spacing:.6em;font-size:4cqw;animation:twinkle 3s ease-in-out infinite}
+.ornament{margin:0;color:var(--gold);letter-spacing:.6em;font-size:4cqw}
 
 /* ---------- Portada (tapa azul noche) ---------- */
 .cover,.backcover{color:#fbf1dc;
@@ -126,7 +126,7 @@ h2{font-family:'Cinzel',Georgia,serif;font-weight:600;color:var(--red);font-size
 @keyframes softglow{0%,100%{opacity:.65}50%{opacity:1}}
 .cover-stars svg.xs{width:3cqw;height:3cqw}
 .cover-body{position:relative;isolation:isolate;flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:space-between;padding-top:4cqw}
-.bethlehem{width:34cqw;height:34cqw;margin-bottom:-6cqw;animation:shine 3s ease-in-out infinite alternate}
+.bethlehem{width:34cqw;height:34cqw;margin-bottom:-6cqw}
 @keyframes shine{from{transform:scale(.92) rotate(-4deg);opacity:.85}to{transform:scale(1.05) rotate(4deg);opacity:1}}
 .kicker{margin:0;font-family:'Cinzel',Georgia,serif;font-size:3.6cqw;letter-spacing:.35em;color:var(--silver)}
 .cover h1{margin:1cqh 0 0;font-weight:400;line-height:.92;display:flex;flex-direction:column;align-items:center}
@@ -154,7 +154,7 @@ h2{font-family:'Cinzel',Georgia,serif;font-weight:600;color:var(--red);font-size
 .arch::after{content:'';position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(180deg,rgba(255,231,163,.18),transparent 30%,transparent 70%,rgba(101,8,24,.5)),
   radial-gradient(ellipse at 50% 0%,rgba(255,240,200,.35),transparent 50%)}
-.bethlehem.on-arch{position:absolute;top:0;left:50%;width:24cqw;height:24cqw;margin:0;transform:translate(-50%,-52%);animation:shine2 3s ease-in-out infinite alternate}
+.bethlehem.on-arch{position:absolute;top:0;left:50%;width:24cqw;height:24cqw;margin:0;transform:translate(-50%,-52%)}
 @keyframes shine2{from{transform:translate(-50%,-52%) scale(.9) rotate(-4deg)}to{transform:translate(-50%,-52%) scale(1.06) rotate(4deg)}}
 .cover h1{margin-top:0}
 .cover h1 span{font-size:min(15cqw,8.4cqh)}
@@ -162,7 +162,7 @@ h2{font-family:'Cinzel',Georgia,serif;font-weight:600;color:var(--red);font-size
 .cover .ribbon{margin-top:1.8cqh}
 
 /* ---------- Mensaje ---------- */
-.mini-star{width:10cqw;height:10cqw;animation:twinkle 2.8s ease-in-out infinite}
+.mini-star{width:10cqw;height:10cqw}
 .eyebrow{margin:1.5cqh 0 2.5cqh;font-family:'Cinzel',Georgia,serif;font-weight:600;font-size:4.4cqw;letter-spacing:.22em;color:var(--red)}
 .quote{margin:0;padding:6cqw 6cqw 5cqw;position:relative;border-radius:12px;background:rgba(255,255,255,.65);
   box-shadow:inset 0 0 0 1px rgba(178,125,44,.35),0 10px 24px -16px rgba(80,40,10,.5);transition:opacity .35s,transform .35s}
@@ -658,7 +658,7 @@ h2{font-family:'Cinzel',Georgia,serif;font-weight:600;color:var(--red);font-size
     let html = '';
     for (let i = 0; i < n; i++) {
       html += '<i style="left:' + (Math.random() * 100).toFixed(2) + '%;top:' + (Math.random() * 100).toFixed(2) +
-        '%;--s:' + (1 + Math.random() * 2.4).toFixed(1) + 'px;--t:' + (2 + Math.random() * 4).toFixed(1) +
+        '%;--s:' + (1 + Math.random() * 2.4).toFixed(1) + 'px;--t:' + (6 + Math.random() * 6).toFixed(1) +
         's;--d:-' + (Math.random() * 6).toFixed(1) + 's"></i>';
     }
     box.innerHTML = html;
